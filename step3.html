@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шаг 3 — Выбор места · Пулково DCS</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .seat-map {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .seat-map-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .seat-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .seat-row-num {
+      width: 24px;
+      text-align: right;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .seat-aisle { width: 16px; }
+    .seat {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px 5px 3px 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: 1px solid transparent;
+    }
+    .seat-free { background: var(--bg3); border-color: var(--border); color: var(--text-muted); }
+    .seat-free:hover { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+    .seat-taken { background: var(--border); color: var(--bg); cursor: not-allowed; }
+    .seat-selected { background: var(--accent); color: #0f1117; border-color: var(--accent); }
+    .seat-exit { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+    .seat-legend {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .seat-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .seat-legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M4 28 L16 4 L28 28" stroke="#E8A020" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 20 L24 20" stroke="#E8A020" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ПУЛКОВО</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10L10 3l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 8v9h4v-5h2v5h4V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Главная
+      </a>
+      <div class="nav-section">Процесс регистрации</div>
+      <a href="step1.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        1. Идентификация
+      </a>
+      <a href="step2.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M6 3h8l3 4v10a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        2. Багаж
+      </a>
+      <a href="step3.html" class="nav-item active">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        3. Выбор места
+      </a>
+      <a href="step4.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.5" rx="1"/><path d="M8 4v12M4 8h12M4 12h12" stroke="currentColor" stroke-width="1.5"/></svg>
+        4. Посадочный талон
+      </a>
+      <a href="step5.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 3l2 4 5 .7-3.5 3.4.8 5L10 14l-4.3 2.1.8-5L3 7.7 8 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        5. Сквозной маршрут
+      </a>
+      <div class="nav-section">Справочник</div>
+      <a href="codes.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 4h10a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Коды и статусы
+      </a>
+      <a href="errors.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v4M10 13v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Типичные ошибки
+      </a>
+    </nav>
+    <div class="sidebar-footer">DCS v2.4 · Пулково</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+      <div class="topbar-title">Регистрация пассажиров · Шаг 3</div>
+      <div class="topbar-meta">
+        <span class="badge badge-green">Система активна</span>
+        <span class="time" id="clock"></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <div class="breadcrumb"><a href="index.html">Главная</a> / Шаг 3</div>
+        <h1>Выбор места в салоне</h1>
+        <p>Назначение или подтверждение места пассажира. Открывается через <kbd>F5</kbd> (Салон).</p>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">Схема салона — Boeing 737-800 (демо)</h2>
+        <div class="seat-map">
+          <div class="seat-map-title">ЮТ370 · ПЛК → ВНК · Эконом</div>
+
+          <!-- Header -->
+          <div class="seat-row" style="margin-bottom:10px;">
+            <div class="seat-row-num"></div>
+            <div class="seat" style="background:none;border:none;color:var(--text-muted);font-size:0.65rem;">A</div>
+            <div class="seat" style="background:none;border:none;color:var(--text-muted);font-size:0.65rem;">B</div>
+            <div class="seat" style="background:none;border:none;color:var(--text-muted);font-size:0.65rem;">C</div>
+            <div class="seat-aisle"></div>
+            <div class="seat" style="background:none;border:none;color:var(--text-muted);font-size:0.65rem;">D</div>
+            <div class="seat" style="background:none;border:none;color:var(--text-muted);font-size:0.65rem;">E</div>
+            <div class="seat" style="background:none;border:none;color:var(--text-muted);font-size:0.65rem;">F</div>
+          </div>
+
+          <div class="seat-row"><div class="seat-row-num">1</div><div class="seat seat-taken">A</div><div class="seat seat-taken">B</div><div class="seat seat-free">C</div><div class="seat-aisle"></div><div class="seat seat-free">D</div><div class="seat seat-taken">E</div><div class="seat seat-taken">F</div></div>
+          <div class="seat-row"><div class="seat-row-num">2</div><div class="seat seat-taken">A</div><div class="seat seat-free">B</div><div class="seat seat-taken">C</div><div class="seat-aisle"></div><div class="seat seat-taken">D</div><div class="seat seat-free">E</div><div class="seat seat-taken">F</div></div>
+          <div class="seat-row"><div class="seat-row-num">3</div><div class="seat seat-free">A</div><div class="seat seat-taken">B</div><div class="seat seat-taken">C</div><div class="seat-aisle"></div><div class="seat seat-taken">D</div><div class="seat seat-taken">E</div><div class="seat seat-free">F</div></div>
+          <div class="seat-row"><div class="seat-row-num">4</div><div class="seat seat-taken">A</div><div class="seat seat-taken">B</div><div class="seat seat-free">C</div><div class="seat-aisle"></div><div class="seat seat-free">D</div><div class="seat seat-taken">E</div><div class="seat seat-taken">F</div></div>
+          <div class="seat-row"><div class="seat-row-num">5</div><div class="seat seat-free">A</div><div class="seat seat-free">B</div><div class="seat seat-taken">C</div><div class="seat-aisle"></div><div class="seat seat-taken">D</div><div class="seat seat-free">E</div><div class="seat seat-free">F</div></div>
+          <!-- Exit row -->
+          <div class="seat-row" style="margin-top:4px;"><div class="seat-row-num">12</div><div class="seat seat-exit">A</div><div class="seat seat-exit">B</div><div class="seat seat-exit">C</div><div class="seat-aisle"></div><div class="seat seat-exit">D</div><div class="seat seat-exit">E</div><div class="seat seat-exit">F</div></div>
+          <div class="seat-row"><div class="seat-row-num">13</div><div class="seat seat-taken">A</div><div class="seat seat-free">B</div><div class="seat seat-taken">C</div><div class="seat-aisle"></div><div class="seat seat-taken">D</div><div class="seat seat-free">E</div><div class="seat seat-taken">F</div></div>
+          <div class="seat-row"><div class="seat-row-num">14</div><div class="seat seat-selected">A</div><div class="seat seat-taken">B</div><div class="seat seat-free">C</div><div class="seat-aisle"></div><div class="seat seat-free">D</div><div class="seat seat-taken">E</div><div class="seat seat-free">F</div></div>
+
+          <div class="seat-legend">
+            <div class="seat-legend-item"><div class="seat-legend-dot" style="background:var(--bg3);border:1px solid var(--border);"></div> Свободно</div>
+            <div class="seat-legend-item"><div class="seat-legend-dot" style="background:var(--border);"></div> Занято</div>
+            <div class="seat-legend-item"><div class="seat-legend-dot" style="background:var(--accent);"></div> Выбрано</div>
+            <div class="seat-legend-item"><div class="seat-legend-dot" style="background:var(--green-dim);border:1px solid var(--green);"></div> Аварийный выход</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Правила назначения мест</h2>
+        <div class="two-col">
+          <div class="info-block red">
+            <h3>✗ Ограничения — ряды аварийного выхода</h3>
+            <ul>
+              <li>Пассажиры старше 65 лет</li>
+              <li>Пассажиры с ограниченными возможностями</li>
+              <li>Дети и пассажиры с детьми</li>
+              <li>Беременные женщины</li>
+              <li>Пассажиры, не понимающие инструкций на языке экипажа</li>
+            </ul>
+          </div>
+          <div class="info-block green">
+            <h3>✓ Приоритет при выборе места</h3>
+            <ul>
+              <li>Пассажиры с предварительным выбором места (SSR SEAT)</li>
+              <li>Пассажиры бизнес-класса — первые ряды</li>
+              <li>Семьи с детьми — рядом</li>
+              <li>Пассажиры с ограниченными возможностями — ближе к выходу</li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-block blue">
+          <h3>ℹ Горячие клавиши в схеме салона</h3>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:8px;">
+            <div class="qc-item"><kbd>F5</kbd> Открыть схему салона</div>
+            <div class="qc-item"><kbd>Ctrl+F5</kbd> Добавить услугу</div>
+            <div class="qc-item"><kbd>Alt+F5</kbd> Добавить услугу (группа)</div>
+            <div class="qc-item"><kbd>Esc</kbd> Сброс / выход</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-nav">
+        <a href="step2.html" class="btn btn-secondary">← Шаг 2: Багаж</a>
+        <a href="step4.html" class="btn btn-primary">Шаг 4: Посадочный талон →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

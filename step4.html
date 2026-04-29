@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шаг 4 — Посадочный талон · Пулково DCS</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .bp-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bp-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+    .bp-left { display: flex; flex-direction: column; gap: 16px; }
+    .bp-passenger { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.02em; }
+    .bp-flight { display: flex; align-items: center; gap: 20px; }
+    .bp-city-code { font-size: 1.8rem; font-weight: 700; }
+    .bp-city-name { font-size: 0.72rem; color: var(--text-muted); }
+    .bp-arrow svg { width: 48px; color: var(--accent); }
+    .bp-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+    .bp-meta-item span { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 3px; }
+    .bp-meta-item strong { font-size: 0.9rem; }
+    .bp-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-left: 24px;
+      border-left: 1px dashed var(--border);
+    }
+    .bp-barcode {
+      display: flex;
+      gap: 2px;
+      height: 48px;
+      align-items: flex-end;
+    }
+    .bp-barcode span {
+      display: block;
+      width: 3px;
+      background: var(--text);
+      border-radius: 1px;
+    }
+    .bp-barcode-num { font-size: 0.65rem; color: var(--text-muted); font-family: monospace; letter-spacing: 0.1em; }
+    .bp-seat-big { font-size: 2.4rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .bp-seat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M4 28 L16 4 L28 28" stroke="#E8A020" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 20 L24 20" stroke="#E8A020" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ПУЛКОВО</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10L10 3l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 8v9h4v-5h2v5h4V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Главная
+      </a>
+      <div class="nav-section">Процесс регистрации</div>
+      <a href="step1.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        1. Идентификация
+      </a>
+      <a href="step2.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M6 3h8l3 4v10a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        2. Багаж
+      </a>
+      <a href="step3.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        3. Выбор места
+      </a>
+      <a href="step4.html" class="nav-item active">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.5" rx="1"/><path d="M8 4v12M4 8h12M4 12h12" stroke="currentColor" stroke-width="1.5"/></svg>
+        4. Посадочный талон
+      </a>
+      <a href="step5.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 3l2 4 5 .7-3.5 3.4.8 5L10 14l-4.3 2.1.8-5L3 7.7 8 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        5. Сквозной маршрут
+      </a>
+      <div class="nav-section">Справочник</div>
+      <a href="codes.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 4h10a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Коды и статусы
+      </a>
+      <a href="errors.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v4M10 13v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Типичные ошибки
+      </a>
+    </nav>
+    <div class="sidebar-footer">DCS v2.4 · Пулково</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+      <div class="topbar-title">Регистрация пассажиров · Шаг 4</div>
+      <div class="topbar-meta">
+        <span class="badge badge-green">Система активна</span>
+        <span class="time" id="clock"></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <div class="breadcrumb"><a href="index.html">Главная</a> / Шаг 4</div>
+        <h1>Посадочный талон</h1>
+        <p>Финальный этап — печать или отправка посадочного талона. Клавиша <kbd>F12</kbd> (Печать).</p>
+      </div>
+
+      <!-- BP PREVIEW -->
+      <section class="section">
+        <h2 class="section-title">Образец посадочного талона</h2>
+        <div class="bp-card">
+          <div class="bp-left">
+            <div>
+              <div style="font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Пассажир</div>
+              <div class="bp-passenger">KRASAVIN EVGENII</div>
+            </div>
+            <div class="bp-flight">
+              <div class="bp-city">
+                <div class="bp-city-code">ПЛК</div>
+                <div class="bp-city-name">Пулково</div>
+              </div>
+              <div class="bp-arrow">
+                <svg viewBox="0 0 48 16" fill="none"><path d="M2 8h40M34 2l10 6-10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="bp-city">
+                <div class="bp-city-code">ВНК</div>
+                <div class="bp-city-name">Внуково</div>
+              </div>
+            </div>
+            <div class="bp-meta">
+              <div class="bp-meta-item"><span>Рейс</span><strong>ЮТ370</strong></div>
+              <div class="bp-meta-item"><span>Дата</span><strong>29 АПР</strong></div>
+              <div class="bp-meta-item"><span>Вылет</span><strong>13:00</strong></div>
+              <div class="bp-meta-item"><span>Посадка</span><strong>12:20</strong></div>
+              <div class="bp-meta-item"><span>Выход</span><strong>D09</strong></div>
+              <div class="bp-meta-item"><span>Класс</span><strong>Эконом</strong></div>
+            </div>
+          </div>
+          <div class="bp-right">
+            <div class="bp-seat-label">Место</div>
+            <div class="bp-seat-big">14A</div>
+            <div class="bp-barcode">
+              <script>
+                const heights = [40,28,40,20,36,40,24,40,32,40,20,36,40,28,40,20,40,32,24,40,28,40,36,20,40];
+                document.write(heights.map(h => `<span style="height:${h}px"></span>`).join(''));
+              </script>
+            </div>
+            <div class="bp-barcode-num">M1KRASAVIN/EVGENII</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEPS -->
+      <section class="section">
+        <h2 class="section-title">Порядок действий</h2>
+        <div class="step-flow">
+          <div class="flow-item">
+            <div class="flow-dot active">1</div>
+            <div class="flow-body">
+              <h4>Финальная проверка перед печатью</h4>
+              <p>Убедитесь, что все данные верны: место, рейс, дата, имя пассажира. Проверьте, что багаж оформлен и бирки напечатаны.</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-dot active">2</div>
+            <div class="flow-body">
+              <h4>Запись в систему / F9</h4>
+              <p>Нажмите <kbd>F9</kbd> (Запись) для сохранения данных регистрации. После этого статус пассажира изменится на «Зарегистрирован».</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-dot active">3</div>
+            <div class="flow-body">
+              <h4>Печать посадочного талона / F12</h4>
+              <p>Нажмите <kbd>F12</kbd> (Печать). Принтер выдаст посадочный талон. При сквозном маршруте — будут напечатаны талоны на все сегменты.</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-dot active">4</div>
+            <div class="flow-body">
+              <h4>Мобильный посадочный талон</h4>
+              <p>Если пассажир выбрал мобильный BP — данные отправляются на его устройство через приложение авиакомпании. Убедитесь, что пассажир получил уведомление.</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-dot active">5</div>
+            <div class="flow-body">
+              <h4>Инструктаж пассажира</h4>
+              <p>Сообщите пассажиру: номер выхода на посадку, время начала посадки, информацию о ручной клади. При наличии стыковочного рейса — объясните порядок пересадки.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <div class="info-block accent">
+          <h3>⚡ Повторная печать</h3>
+          <p>Для повторной печати посадочного талона используйте <kbd>БП / Shift+F12</kbd>. Система запросит подтверждение. Старый талон автоматически аннулируется.</p>
+        </div>
+        <div class="info-block blue">
+          <h3>ℹ Электронный билет</h3>
+          <p>Проверить статус электронного билета: <kbd>Эл. билет / Ctrl+F10</kbd>. Убедитесь, что купон использован (статус <span class="tag tag-green">USE</span>).</p>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <a href="step3.html" class="btn btn-secondary">← Шаг 3: Выбор места</a>
+        <a href="step5.html" class="btn btn-primary">Шаг 5: Сквозной маршрут →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

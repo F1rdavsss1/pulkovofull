@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Коды и статусы · Пулково DCS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M4 28 L16 4 L28 28" stroke="#E8A020" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 20 L24 20" stroke="#E8A020" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ПУЛКОВО</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10L10 3l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 8v9h4v-5h2v5h4V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Главная
+      </a>
+      <div class="nav-section">Процесс регистрации</div>
+      <a href="step1.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        1. Идентификация
+      </a>
+      <a href="step2.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M6 3h8l3 4v10a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        2. Багаж
+      </a>
+      <a href="step3.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        3. Выбор места
+      </a>
+      <a href="step4.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.5" rx="1"/><path d="M8 4v12M4 8h12M4 12h12" stroke="currentColor" stroke-width="1.5"/></svg>
+        4. Посадочный талон
+      </a>
+      <a href="step5.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 3l2 4 5 .7-3.5 3.4.8 5L10 14l-4.3 2.1.8-5L3 7.7 8 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        5. Сквозной маршрут
+      </a>
+      <div class="nav-section">Справочник</div>
+      <a href="codes.html" class="nav-item active">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 4h10a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Коды и статусы
+      </a>
+      <a href="errors.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v4M10 13v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Типичные ошибки
+      </a>
+    </nav>
+    <div class="sidebar-footer">DCS v2.4 · Пулково</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+      <div class="topbar-title">Справочник · Коды и статусы</div>
+      <div class="topbar-meta">
+        <span class="badge badge-green">Система активна</span>
+        <span class="time" id="clock"></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <div class="breadcrumb"><a href="index.html">Главная</a> / Справочник</div>
+        <h1>Коды и статусы DCS</h1>
+        <p>Справочник кодов бронирования, статусов рейсов, классов обслуживания и горячих клавиш.</p>
+      </div>
+
+      <!-- BOOKING STATUSES -->
+      <section class="section">
+        <h2 class="section-title">Статусы бронирования (PNR)</h2>
+        <div class="dcs-table-wrap">
+          <table class="dcs-table">
+            <thead>
+              <tr><th>Код</th><th>Название</th><th>Описание</th><th>Действие агента</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="tag tag-green">HK</span></td><td>Confirmed</td><td>Бронирование подтверждено авиакомпанией</td><td>Регистрировать</td></tr>
+              <tr><td><span class="tag tag-yellow">HL</span></td><td>Waitlisted</td><td>Пассажир в листе ожидания</td><td>Уточнить у старшего агента</td></tr>
+              <tr><td><span class="tag tag-blue">RR</span></td><td>Reconfirmed</td><td>Запрос подтверждения отправлен</td><td>Ожидать ответа системы</td></tr>
+              <tr><td><span class="tag tag-red">UN</span></td><td>Unable</td><td>Авиакомпания отказала в бронировании</td><td>Не регистрировать, обратиться к представителю</td></tr>
+              <tr><td><span class="tag tag-gray">KK</span></td><td>Confirmed</td><td>Подтверждено агентом</td><td>Регистрировать</td></tr>
+              <tr><td><span class="tag tag-gray">SS</span></td><td>Sold</td><td>Место продано</td><td>Регистрировать</td></tr>
+              <tr><td><span class="tag tag-red">NO</span></td><td>No-show</td><td>Пассажир не явился на предыдущий рейс</td><td>Уточнить у представителя авиакомпании</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FLIGHT STATUSES -->
+      <section class="section">
+        <h2 class="section-title">Статусы рейса</h2>
+        <div class="dcs-table-wrap">
+          <table class="dcs-table">
+            <thead>
+              <tr><th>Статус</th><th>Описание</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="badge badge-blue">Открытие</span></td><td>Регистрация ещё не началась</td></tr>
+              <tr><td><span class="badge badge-green">Регистрация</span></td><td>Регистрация открыта, принимаем пассажиров</td></tr>
+              <tr><td><span class="badge badge-yellow">Посадка</span></td><td>Регистрация закрыта, идёт посадка</td></tr>
+              <tr><td><span class="badge badge-red">Закрыт</span></td><td>Рейс закрыт, посадка завершена</td></tr>
+              <tr><td><span class="badge" style="background:var(--bg3);color:var(--text-muted);">Задержан</span></td><td>Рейс задержан, уточните новое время</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CLASSES -->
+      <section class="section">
+        <h2 class="section-title">Классы обслуживания</h2>
+        <div class="dcs-table-wrap">
+          <table class="dcs-table">
+            <thead>
+              <tr><th>Код</th><th>Класс</th><th>Норма багажа</th><th>Ручная кладь</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="tag tag-blue">F / P</span></td><td>Первый класс</td><td>40 кг</td><td>2 × 8 кг</td></tr>
+              <tr><td><span class="tag tag-yellow">C / J / D</span></td><td>Бизнес-класс</td><td>30 кг</td><td>2 × 8 кг</td></tr>
+              <tr><td><span class="tag tag-green">Y / B / M</span></td><td>Эконом (полный)</td><td>23 кг</td><td>1 × 10 кг</td></tr>
+              <tr><td><span class="tag tag-gray">Э / W / S</span></td><td>Эконом (базовый)</td><td>0 кг</td><td>1 × 10 кг</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- HOTKEYS -->
+      <section class="section">
+        <h2 class="section-title">Горячие клавиши DCS</h2>
+        <div class="dcs-table-wrap">
+          <table class="dcs-table">
+            <thead>
+              <tr><th>Клавиша</th><th>Действие</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><kbd>F2</kbd></td><td>Выбор рейса</td></tr>
+              <tr><td><kbd>F3 / Enter</kbd></td><td>Поиск пассажира</td></tr>
+              <tr><td><kbd>F4</kbd></td><td>Багаж (+/−)</td></tr>
+              <tr><td><kbd>F5</kbd></td><td>Схема салона</td></tr>
+              <tr><td><kbd>F6</kbd></td><td>Вагажные бирки (−)</td></tr>
+              <tr><td><kbd>F7</kbd></td><td>Салон</td></tr>
+              <tr><td><kbd>F8</kbd></td><td>Отмена регистрации</td></tr>
+              <tr><td><kbd>F9</kbd></td><td>Запись (сохранение)</td></tr>
+              <tr><td><kbd>F10</kbd></td><td>Отмена регистрации</td></tr>
+              <tr><td><kbd>F11</kbd></td><td>Сквозной маршрут</td></tr>
+              <tr><td><kbd>F12</kbd></td><td>Печать посадочного талона</td></tr>
+              <tr><td><kbd>Shift+F2</kbd></td><td>Сегменты маршрута</td></tr>
+              <tr><td><kbd>Shift+F12</kbd></td><td>Повторная печать BP</td></tr>
+              <tr><td><kbd>Ctrl+F4</kbd></td><td>Список пассажиров</td></tr>
+              <tr><td><kbd>Ctrl+F9</kbd></td><td>Пассажиры (группа)</td></tr>
+              <tr><td><kbd>Ctrl+F10</kbd></td><td>Электронный билет</td></tr>
+              <tr><td><kbd>Ctrl+F11</kbd></td><td>Статус бронирования</td></tr>
+              <tr><td><kbd>Alt+F5</kbd></td><td>Добавить услугу (группа)</td></tr>
+              <tr><td><kbd>Alt+X</kbd></td><td>Выход</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Сброс / отмена</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SSR CODES -->
+      <section class="section">
+        <h2 class="section-title">Коды SSR (Special Service Request)</h2>
+        <div class="dcs-table-wrap">
+          <table class="dcs-table">
+            <thead>
+              <tr><th>Код SSR</th><th>Описание</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><kbd>WCHR</kbd></td><td>Пассажир на кресле-каталке (может ходить по трапу)</td></tr>
+              <tr><td><kbd>WCHC</kbd></td><td>Пассажир полностью обездвижен</td></tr>
+              <tr><td><kbd>BLND</kbd></td><td>Слабовидящий пассажир</td></tr>
+              <tr><td><kbd>DEAF</kbd></td><td>Слабослышащий пассажир</td></tr>
+              <tr><td><kbd>UMNR</kbd></td><td>Несопровождаемый ребёнок</td></tr>
+              <tr><td><kbd>INFT</kbd></td><td>Пассажир с младенцем (до 2 лет)</td></tr>
+              <tr><td><kbd>CHLD</kbd></td><td>Ребёнок (2–12 лет)</td></tr>
+              <tr><td><kbd>VGML</kbd></td><td>Вегетарианское питание</td></tr>
+              <tr><td><kbd>KSML</kbd></td><td>Кошерное питание</td></tr>
+              <tr><td><kbd>DOCS</kbd></td><td>Данные документа пассажира</td></tr>
+              <tr><td><kbd>FQTV</kbd></td><td>Карта часто летающего пассажира</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="page-nav">
+        <a href="step5.html" class="btn btn-secondary">← Шаг 5: Сквозной маршрут</a>
+        <a href="errors.html" class="btn btn-primary">Типичные ошибки →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

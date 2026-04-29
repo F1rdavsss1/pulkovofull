@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шаг 1 — Идентификация · Пулково DCS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M4 28 L16 4 L28 28" stroke="#E8A020" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 20 L24 20" stroke="#E8A020" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ПУЛКОВО</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10L10 3l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 8v9h4v-5h2v5h4V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Главная
+      </a>
+      <div class="nav-section">Процесс регистрации</div>
+      <a href="step1.html" class="nav-item active">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        1. Идентификация
+      </a>
+      <a href="step2.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M6 3h8l3 4v10a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        2. Багаж
+      </a>
+      <a href="step3.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        3. Выбор места
+      </a>
+      <a href="step4.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.5" rx="1"/><path d="M8 4v12M4 8h12M4 12h12" stroke="currentColor" stroke-width="1.5"/></svg>
+        4. Посадочный талон
+      </a>
+      <a href="step5.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 3l2 4 5 .7-3.5 3.4.8 5L10 14l-4.3 2.1.8-5L3 7.7 8 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        5. Сквозной маршрут
+      </a>
+      <div class="nav-section">Справочник</div>
+      <a href="codes.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 4h10a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Коды и статусы
+      </a>
+      <a href="errors.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v4M10 13v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Типичные ошибки
+      </a>
+    </nav>
+    <div class="sidebar-footer">DCS v2.4 · Пулково</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+      <div class="topbar-title">Регистрация пассажиров · Шаг 1</div>
+      <div class="topbar-meta">
+        <span class="badge badge-green">Система активна</span>
+        <span class="time" id="clock"></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <div class="breadcrumb">
+          <a href="index.html">Главная</a> / Шаг 1
+        </div>
+        <h1>Идентификация пассажира</h1>
+        <p>Первый этап регистрации — найти бронирование пассажира в системе и проверить документы.</p>
+      </div>
+
+      <!-- FLOW -->
+      <section class="section">
+        <h2 class="section-title">Порядок действий</h2>
+        <div class="step-flow">
+          <div class="flow-item">
+            <div class="flow-dot active">1</div>
+            <div class="flow-body">
+              <h4>Сканирование паспорта</h4>
+              <p>Попросите пассажира предъявить паспорт. Поднесите документ к сканеру MRZ-считывателя. Система автоматически распознаёт данные и ищет бронирование по фамилии и номеру документа.</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-dot active">2</div>
+            <div class="flow-body">
+              <h4>Поиск бронирования вручную</h4>
+              <p>Если сканер недоступен — введите фамилию пассажира в поле <strong>Фамилия</strong> и нажмите <kbd>Enter</kbd> (Поиск / F3). При нескольких совпадениях выберите нужного пассажира из списка.</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-dot active">3</div>
+            <div class="flow-body">
+              <h4>Проверка статуса бронирования</h4>
+              <p>Убедитесь, что статус бронирования <span class="tag tag-green">HK</span> (подтверждено). Статус <span class="tag tag-yellow">HL</span> означает лист ожидания — уточните у старшего агента.</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-dot active">4</div>
+            <div class="flow-body">
+              <h4>Проверка документов</h4>
+              <p>Сверьте данные паспорта с данными в системе: ФИО, дата рождения, срок действия документа. Для международных рейсов — проверьте визу и срок действия паспорта (не менее 6 месяцев).</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-dot active">5</div>
+            <div class="flow-body">
+              <h4>Подтверждение рейса</h4>
+              <p>Убедитесь, что пассажир летит именно этим рейсом. Проверьте дату, направление и класс обслуживания. Если есть стыковочный рейс — система покажет вкладки сегментов.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN MOCK -->
+      <section class="section">
+        <h2 class="section-title">Интерфейс DCS — главное окно</h2>
+        <div class="screen-mock">
+          <div class="screen-mock-bar">
+            <div class="screen-mock-dots"><i></i><i></i><i></i></div>
+            <span>Регистрация пассажиров — ЮТ370 ПЛК→ВНК</span>
+          </div>
+          <div class="screen-mock-body">
+            <div>Рейс / F2: <span class="hl">ЮТ370 ПЛК</span> &nbsp; ВС: <span class="hl">738</span> &nbsp; Борт: <span class="hl">VQ8DD</span> &nbsp; Ст.: <span class="hl">Э186</span></div>
+            <div>Маршрут: <span class="hl">ПЛК-ВНК</span> &nbsp; Вылет: <span class="hl">13:00</span> &nbsp; Рег. до: <span class="hl-red">12:20</span> &nbsp; Тип: <span class="hl">п</span> &nbsp; Статус: <span class="hl-green">Регистрация</span></div>
+            <br/>
+            <div>Статус / Ctrl+F11: <span class="hl-green">Бронь</span> &nbsp; Вых. на посадку: <span class="hl">D09</span> &nbsp; Зал регистрации: <span class="hl">ГЛ. ПАСС. ТЕРМИНАЛ</span></div>
+            <div>Не зарег.(бронь): <span class="hl">Э:33 JMP:10</span> &nbsp; Зарег.(всего): <span class="hl">Э:154 JMP:0</span></div>
+            <br/>
+            <div>Фамилия: <span class="hl">_____________</span> &nbsp; Рег. №: <span class="hl">________</span> &nbsp; [Поиск / Enter]</div>
+            <br/>
+            <div>Сегменты / Shift+F2:</div>
+            <div>&nbsp; <span class="hl-blue">ЮТ370 ПЛК</span></div>
+            <br/>
+            <div>№ &nbsp; Фамилия, имя &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Пс &nbsp; Билет &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ПКА &nbsp; Кл &nbsp; № &nbsp; Документ &nbsp;&nbsp;&nbsp; Норма</div>
+            <div>── &nbsp; ─────────────────── &nbsp; ── &nbsp; ──────────────── &nbsp; ─── &nbsp; ── &nbsp; ─ &nbsp; ────────── &nbsp; ─────</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIPS -->
+      <section class="section">
+        <h2 class="section-title">Важные моменты</h2>
+        <div class="two-col">
+          <div class="info-block accent">
+            <h3>⚡ Дубль в PNL</h3>
+            <p>Если система нашла двух пассажиров с одинаковыми данными — это «Дубль в PNL». Регистрация возможна, но нужно вручную выбрать нужного пассажира из группы двойников в основном окне.</p>
+          </div>
+          <div class="info-block blue">
+            <h3>ℹ Неопред. кл.</h3>
+            <p>«Неопред.кл.» — неизвестный класс. Если вносили данные вручную, проверьте ещё раз, верное ли значение подкласса вы указали.</p>
+          </div>
+          <div class="info-block green">
+            <h3>✓ NOREC</h3>
+            <p>Пассажир NOREC — не из списка. Уточните у старшего агента возможность оформления. В таблице сквозного маршрута будет отдельная колонка «Регистрация NOREC».</p>
+          </div>
+          <div class="info-block red">
+            <h3>✗ Документы не совпадают</h3>
+            <p>Если данные паспорта не совпадают с бронированием — не регистрируйте пассажира. Обратитесь к старшему агенту или представителю авиакомпании.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-nav">
+        <a href="index.html" class="btn btn-secondary">← Главная</a>
+        <a href="step2.html" class="btn btn-primary">Шаг 2: Багаж →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

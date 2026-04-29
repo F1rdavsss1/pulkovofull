@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Типичные ошибки · Пулково DCS</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .error-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: start;
+      transition: border-color 0.15s;
+    }
+    .error-card:hover { border-color: var(--red); }
+    .error-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--red-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .error-body h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .error-body p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .error-solution {
+      background: var(--green-dim);
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--green);
+    }
+    .error-solution strong { display: block; margin-bottom: 3px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M4 28 L16 4 L28 28" stroke="#E8A020" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 20 L24 20" stroke="#E8A020" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ПУЛКОВО</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10L10 3l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 8v9h4v-5h2v5h4V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Главная
+      </a>
+      <div class="nav-section">Процесс регистрации</div>
+      <a href="step1.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        1. Идентификация
+      </a>
+      <a href="step2.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M6 3h8l3 4v10a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        2. Багаж
+      </a>
+      <a href="step3.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        3. Выбор места
+      </a>
+      <a href="step4.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.5" rx="1"/><path d="M8 4v12M4 8h12M4 12h12" stroke="currentColor" stroke-width="1.5"/></svg>
+        4. Посадочный талон
+      </a>
+      <a href="step5.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 3l2 4 5 .7-3.5 3.4.8 5L10 14l-4.3 2.1.8-5L3 7.7 8 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        5. Сквозной маршрут
+      </a>
+      <div class="nav-section">Справочник</div>
+      <a href="codes.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 4h10a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Коды и статусы
+      </a>
+      <a href="errors.html" class="nav-item active">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v4M10 13v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Типичные ошибки
+      </a>
+    </nav>
+    <div class="sidebar-footer">DCS v2.4 · Пулково</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+      <div class="topbar-title">Справочник · Типичные ошибки</div>
+      <div class="topbar-meta">
+        <span class="badge badge-green">Система активна</span>
+        <span class="time" id="clock"></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <div class="breadcrumb"><a href="index.html">Главная</a> / Типичные ошибки</div>
+        <h1>Типичные ошибки и решения</h1>
+        <p>Разбор частых ситуаций, с которыми сталкиваются агенты на стойке регистрации.</p>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">Идентификация и документы</h2>
+
+        <div class="error-card">
+          <div class="error-icon">👥</div>
+          <div class="error-body">
+            <h3>Дубль в PNL</h3>
+            <p>Система нашла двух или более пассажиров с одинаковыми данными в списке на рейс. Это происходит при дублировании бронирования агентом или при совпадении ФИО.</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Регистрация возможна. Вручную выберите нужного пассажира из группы двойников в основном окне регистрации. Сверьте номер билета или дату рождения для точной идентификации.
+            </div>
+          </div>
+        </div>
+
+        <div class="error-card">
+          <div class="error-icon">❓</div>
+          <div class="error-body">
+            <h3>Неопред. кл. (неизвестный класс)</h3>
+            <p>Система не может определить класс обслуживания пассажира. Обычно возникает при ручном вводе данных с ошибкой в коде подкласса.</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Проверьте ещё раз значение подкласса, которое вы вводили вручную. Сверьтесь с билетом пассажира. При необходимости — обратитесь к представителю авиакомпании.
+            </div>
+          </div>
+        </div>
+
+        <div class="error-card">
+          <div class="error-icon">📄</div>
+          <div class="error-body">
+            <h3>Данные паспорта не совпадают с бронированием</h3>
+            <p>ФИО или дата рождения в паспорте отличаются от данных в системе. Может быть опечатка при бронировании или пассажир предъявил не тот документ.</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Не регистрируйте пассажира самостоятельно. Обратитесь к старшему агенту или представителю авиакомпании для внесения изменений в бронирование (SSR DOCS).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Багаж</h2>
+
+        <div class="error-card">
+          <div class="error-icon">⚖️</div>
+          <div class="error-body">
+            <h3>Весы не передают данные в систему</h3>
+            <p>Весы подключены, но вес не фиксируется автоматически в DCS.</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Введите вес вручную через <kbd>F4</kbd> (Багаж). Сообщите о неисправности техническому специалисту. Зафиксируйте вес в журнале стойки.
+            </div>
+          </div>
+        </div>
+
+        <div class="error-card">
+          <div class="error-icon">🧳</div>
+          <div class="error-body">
+            <h3>Пассажир отказывается доплачивать за сверхнормативный багаж</h3>
+            <p>Вес багажа превышает норму, но пассажир не хочет оплачивать разницу.</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Объясните пассажиру правила авиакомпании. Предложите переложить часть вещей в ручную кладь (если позволяет размер). Если пассажир отказывается — вызовите старшего агента.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Сквозной маршрут</h2>
+
+        <div class="error-card">
+          <div class="error-icon">🔄</div>
+          <div class="error-body">
+            <h3>Сквозная регистрация запрещена (Нет)</h3>
+            <p>Система показывает «Нет» в колонке «Сквозная регистрация» для стыковочного рейса.</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Зарегистрируйте пассажира только на первый сегмент. Объясните, что в аэропорту пересадки нужно получить багаж и пройти повторную регистрацию. Выдайте посадочный только на первый рейс.
+            </div>
+          </div>
+        </div>
+
+        <div class="error-card">
+          <div class="error-icon">⏳</div>
+          <div class="error-body">
+            <h3>Пассажир на листе ожидания стыковочного рейса (ЛО)</h3>
+            <p>Итоговый статус сквозной регистрации — «ЛО» (лист ожидания).</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Обратитесь к старшему агенту или представителю авиакомпании. Пассажир может быть подтверждён позже. Не выдавайте посадочный на стыковочный рейс до подтверждения.
+            </div>
+          </div>
+        </div>
+
+        <div class="error-card">
+          <div class="error-icon">🔒</div>
+          <div class="error-body">
+            <h3>Статус ??? — требует подтверждения</h3>
+            <p>Сквозная регистрация возможна, но требует разрешения представителя авиакомпании и согласия пассажира.</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Получите разрешение представителя авиакомпании. После получения согласия пассажира — подтвердите через кнопку «Подтвердить» в системе.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Посадочный талон</h2>
+
+        <div class="error-card">
+          <div class="error-icon">🖨️</div>
+          <div class="error-body">
+            <h3>Принтер не печатает посадочный талон</h3>
+            <p>После нажатия <kbd>F12</kbd> принтер не реагирует или выдаёт ошибку.</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Проверьте наличие бумаги в принтере. Перезапустите принтер. Если проблема не решена — используйте резервный принтер или обратитесь к технику. Данные регистрации уже сохранены в системе.
+            </div>
+          </div>
+        </div>
+
+        <div class="error-card">
+          <div class="error-icon">🔁</div>
+          <div class="error-body">
+            <h3>Пассажир потерял посадочный талон</h3>
+            <p>Пассажир вернулся на стойку — потерял или испортил посадочный талон.</p>
+            <div class="error-solution">
+              <strong>Решение</strong>
+              Используйте <kbd>БП / Shift+F12</kbd> для повторной печати. Система запросит подтверждение. Старый талон автоматически аннулируется. Убедитесь в личности пассажира перед повторной выдачей.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-nav">
+        <a href="codes.html" class="btn btn-secondary">← Коды и статусы</a>
+        <a href="index.html" class="btn btn-primary">На главную →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

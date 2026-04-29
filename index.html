@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пулково DCS — Портал регистрации</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M4 28 L16 4 L28 28" stroke="#E8A020" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 20 L24 20" stroke="#E8A020" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ПУЛКОВО</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item active">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10L10 3l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 8v9h4v-5h2v5h4V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Главная
+      </a>
+      <div class="nav-section">Процесс регистрации</div>
+      <a href="step1.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        1. Идентификация
+      </a>
+      <a href="step2.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M6 3h8l3 4v10a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        2. Багаж
+      </a>
+      <a href="step3.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        3. Выбор места
+      </a>
+      <a href="step4.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.5" rx="1"/><path d="M8 4v12M4 8h12M4 12h12" stroke="currentColor" stroke-width="1.5"/></svg>
+        4. Посадочный талон
+      </a>
+      <a href="step5.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 3l2 4 5 .7-3.5 3.4.8 5L10 14l-4.3 2.1.8-5L3 7.7 8 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        5. Сквозной маршрут
+      </a>
+      <div class="nav-section">Справочник</div>
+      <a href="codes.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 4h10a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Коды и статусы
+      </a>
+      <a href="errors.html" class="nav-item">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v4M10 13v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Типичные ошибки
+      </a>
+    </nav>
+    <div class="sidebar-footer">DCS v2.4 · Пулково</div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title">Портал регистрации пассажиров</div>
+      <div class="topbar-meta">
+        <span class="badge badge-green">Система активна</span>
+        <span class="time" id="clock"></span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-text">
+          <div class="hero-label">DCS · Departure Control System</div>
+          <h1>Регистрация<br/>пассажиров</h1>
+          <p>Учебный портал для агентов стойки регистрации аэропорта Пулково. Пошаговые инструкции, справочник кодов и разбор типичных ситуаций.</p>
+          <a href="step1.html" class="btn btn-primary">Начать обучение →</a>
+        </div>
+        <div class="hero-visual">
+          <div class="flight-card">
+            <div class="fc-header">
+              <span class="fc-airline">ЮТ370</span>
+              <span class="fc-status status-ok">Регистрация</span>
+            </div>
+            <div class="fc-route">
+              <div class="fc-city">
+                <div class="fc-code">ПЛК</div>
+                <div class="fc-name">Пулково</div>
+              </div>
+              <div class="fc-arrow">
+                <svg viewBox="0 0 60 16" fill="none"><path d="M2 8h52M44 2l10 6-10 6" stroke="#E8A020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="fc-city">
+                <div class="fc-code">ВНК</div>
+                <div class="fc-name">Внуково</div>
+              </div>
+            </div>
+            <div class="fc-details">
+              <div class="fc-detail"><span>Вылет</span><strong>13:00</strong></div>
+              <div class="fc-detail"><span>Рег. до</span><strong>12:20</strong></div>
+              <div class="fc-detail"><span>Борт</span><strong>738</strong></div>
+              <div class="fc-detail"><span>Стойка</span><strong>D09</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEPS OVERVIEW -->
+      <section class="section">
+        <h2 class="section-title">Этапы регистрации</h2>
+        <div class="steps-grid">
+          <a href="step1.html" class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Идентификация</h3>
+            <p>Сканирование паспорта, поиск бронирования, проверка документов</p>
+            <span class="step-link">Подробнее →</span>
+          </a>
+          <a href="step2.html" class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 8V6a4 4 0 018 0v2" stroke="currentColor" stroke-width="1.5"/><path d="M12 13v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Багаж</h3>
+            <p>Взвешивание, нормы, печать бирок, сверхнормативный багаж</p>
+            <span class="step-link">Подробнее →</span>
+          </a>
+          <a href="step3.html" class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="7" y="7" width="4" height="4" rx="0.5" fill="currentColor" opacity="0.3" stroke="currentColor" stroke-width="1"/><rect x="13" y="7" width="4" height="4" rx="0.5" stroke="currentColor" stroke-width="1"/><rect x="7" y="13" width="4" height="4" rx="0.5" stroke="currentColor" stroke-width="1"/><rect x="13" y="13" width="4" height="4" rx="0.5" stroke="currentColor" stroke-width="1"/></svg>
+            </div>
+            <h3>Выбор места</h3>
+            <p>Схема салона, предпочтения пассажира, ограничения</p>
+            <span class="step-link">Подробнее →</span>
+          </a>
+          <a href="step4.html" class="step-card">
+            <div class="step-num">04</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 2h12a1 1 0 011 1v18a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Посадочный талон</h3>
+            <p>Печать, мобильный BP, финальная проверка перед выдачей</p>
+            <span class="step-link">Подробнее →</span>
+          </a>
+          <a href="step5.html" class="step-card">
+            <div class="step-num">05</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3l9 9-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Сквозной маршрут</h3>
+            <p>F11, проверка стыковочных рейсов, трансферный багаж</p>
+            <span class="step-link">Подробнее →</span>
+          </a>
+          <a href="codes.html" class="step-card step-card--alt">
+            <div class="step-num">ref</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Коды и статусы</h3>
+            <p>Справочник кодов DCS, статусы бронирований, классы</p>
+            <span class="step-link">Открыть →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- QUICK REF -->
+      <section class="section">
+        <h2 class="section-title">Быстрый справочник</h2>
+        <div class="quick-grid">
+          <div class="quick-card">
+            <div class="qc-label">Статусы бронирования</div>
+            <div class="qc-items">
+              <div class="qc-item"><span class="tag tag-green">HK</span> Подтверждено</div>
+              <div class="qc-item"><span class="tag tag-yellow">HL</span> Лист ожидания</div>
+              <div class="qc-item"><span class="tag tag-blue">RR</span> Запрос подтверждения</div>
+              <div class="qc-item"><span class="tag tag-red">UN</span> Отказ авиакомпании</div>
+            </div>
+          </div>
+          <div class="quick-card">
+            <div class="qc-label">Сквозная регистрация</div>
+            <div class="qc-items">
+              <div class="qc-item"><span class="tag tag-green">Рег</span> Возможна</div>
+              <div class="qc-item"><span class="tag tag-red">Нет</span> Невозможна</div>
+              <div class="qc-item"><span class="tag tag-yellow">ЛО</span> Лист ожидания</div>
+              <div class="qc-item"><span class="tag tag-gray">???</span> Требует подтверждения</div>
+            </div>
+          </div>
+          <div class="quick-card">
+            <div class="qc-label">Горячие клавиши DCS</div>
+            <div class="qc-items">
+              <div class="qc-item"><kbd>F4</kbd> Багаж</div>
+              <div class="qc-item"><kbd>F5</kbd> Салон</div>
+              <div class="qc-item"><kbd>F11</kbd> Сквозной маршрут</div>
+              <div class="qc-item"><kbd>F12</kbd> Печать</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
